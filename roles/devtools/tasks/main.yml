@@ -1,0 +1,28 @@
+---
+- name: Install developer tools
+  ansible.builtin.dnf:
+    name:
+      - git
+      - tmux
+      - htop
+      - make
+      - gcc
+      - gcc-c++
+      - python3
+      - python3-pip
+      - nodejs
+      - npm
+      - podman
+      - podman-compose
+      - openssl
+      - jq
+      - ripgrep
+      - fd-find
+    state: present
+
+- name: Enable Podman socket for user containers
+  ansible.builtin.systemd:
+    name: podman.socket
+    enabled: true
+    state: started
+

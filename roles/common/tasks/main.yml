@@ -1,0 +1,35 @@
+---
+- name: Install base system tools
+  ansible.builtin.dnf:
+    name:
+      - dnf-plugins-core
+      - git
+      - curl
+      - wget
+      - vim
+      - sudo
+      - openssh-server
+      - NetworkManager
+    state: present
+
+- name: Enable CRB repository
+  ansible.builtin.command: dnf config-manager --set-enabled crb
+  changed_when: false
+
+- name: Install EPEL repository
+  ansible.builtin.dnf:
+    name: epel-release
+    state: present
+
+- name: Ensure sshd is enabled
+  ansible.builtin.systemd:
+    name: sshd
+    enabled: true
+    state: started
+
+- name: Ensure NetworkManager is enabled
+  ansible.builtin.systemd:
+    name: NetworkManager
+    enabled: true
+    state: started
+

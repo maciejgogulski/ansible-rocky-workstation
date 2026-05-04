@@ -1,0 +1,10 @@
+---
+- name: Configure Rocky Linux workstation
+  hosts: workstations
+  become: true
+
+  roles:
+    - common
+    - desktop_i3
+    - devtools
+

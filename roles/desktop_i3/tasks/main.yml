@@ -1,0 +1,57 @@
+---
+- name: Install Xorg, i3 and login manager
+  ansible.builtin.dnf:
+    name:
+      - xorg-x11-server-Xorg
+      - xorg-x11-xinit
+      - xorg-x11-xauth
+      - xorg-x11-utils
+      - xorg-x11-fonts-Type1
+      - xorg-x11-fonts-misc
+      - dbus-x11
+      - i3
+      - i3status
+      - i3lock
+      - dmenu
+      - xterm
+      - lightdm
+      - lightdm-gtk
+      - dejavu-sans-fonts
+      - fontawesome-fonts
+      - polkit
+    state: present
+
+- name: Create i3 config directory
+  ansible.builtin.file:
+    path: "/home/{{ workstation_user }}/.config/i3"
+    state: directory
+    owner: "{{ workstation_user }}"
+    group: "{{ workstation_user }}"
+    mode: "0755"
+
+- name: Install i3 config
+  ansible.builtin.copy:
+    src: i3/config
+    dest: "/home/{{ workstation_user }}/.config/i3/config"
+    owner: "{{ workstation_user }}"
+    group: "{{ workstation_user }}"
+    mode: "0644"
+
+- name: Configure LightDM to use i3
+  ansible.builtin.copy:
+    dest: /etc/lightdm/lightdm.conf.d/50-i3.conf
+    mode: "0644"
+    content: |
+      [Seat:*]
+      user-session=i3
+      greeter-session=lightdm-gtk-greeter
+
+- name: Set graphical target as default
+  ansible.builtin.command: systemctl set-default graphical.target
+  changed_when: false
+
+- name: Enable LightDM
+  ansible.builtin.systemd:
+    name: lightdm
+    enabled: true
+
