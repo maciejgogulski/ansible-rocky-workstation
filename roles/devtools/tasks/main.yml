@@ -12,12 +12,13 @@
       - python3-pip
       - nodejs
       - npm
-      - podman
-      - podman-compose
+      - docker
       - openssl
       - jq
       - ripgrep
       - fd-find
+      - firefox
+      - thunderbird
     state: present
 
 - name: Enable Podman socket for user containers
